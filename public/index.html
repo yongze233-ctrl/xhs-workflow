@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据选品工具 · 小红书生图</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── 顶部导航 ─────────────────────────────────────── -->
+<header class="header">
+  <div class="header-brand">
+    <span class="header-logo">🐳</span>
+    <span class="header-title">数据选品工具 <em>小红书生图</em></span>
+  </div>
+  <div class="header-status" id="apiStatus"></div>
+</header>
+
+<div class="layout">
+
+  <!-- ── 左侧历史栏 ──────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span>历史记录</span>
+      <button class="btn-icon" id="btnNewRun" title="新建">＋</button>
+    </div>
+    <div class="sidebar-list" id="runList">
+      <div class="sidebar-empty">暂无记录</div>
+    </div>
+  </aside>
+
+  <!-- ── 主区域 ──────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- 第一步：输入 -->
+    <section class="card" id="sectionInput">
+      <div class="card-title">
+        <span class="step-badge">1</span>
+        告诉我你要做什么
+      </div>
+
+      <div class="input-tabs" id="inputTabs">
+        <button class="tab active" data-mode="prompt">✏️ AI 描述</button>
+        <button class="tab" data-mode="text">📄 粘贴文案</button>
+        <button class="tab" data-mode="url">🔗 爆品链接</button>
+      </div>
+
+      <div class="input-body">
+        <div class="input-pane active" id="pane-prompt">
+          <textarea id="inputPrompt" class="textarea" rows="3"
+            placeholder="例：帮我做一个Q4旺季备货选品攻略，面向跨境新手，突出数据选品的重要性"></textarea>
+        </div>
+        <div class="input-pane" id="pane-text">
+          <textarea id="inputText" class="textarea" rows="5"
+            placeholder="粘贴已有文案或产品描述，AI 会将其改写成小红书爆款风格"></textarea>
+        </div>
+        <div class="input-pane" id="pane-url">
+          <div class="url-row">
+            <input id="inputUrl" class="input-url" type="url"
+              placeholder="粘贴抖音 / 小红书 / 商品链接">
+          </div>
+          <p class="hint">系统会自动抓取页面内容作为素材（约20秒）</p>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button class="btn-ghost" id="btnManual" title="不用AI，直接手动填写内容">✏️ 直接编辑</button>
+        <button class="btn-primary" id="btnGenerate">
+          <span class="btn-icon-left">✨</span> AI 生成内容
+        </button>
+      </div>
+    </section>
+
+    <!-- 进度提示 -->
+    <div class="progress-bar" id="progressBar" style="display:none">
+      <div class="progress-inner" id="progressInner"></div>
+    </div>
+    <div class="progress-msg" id="progressMsg" style="display:none"></div>
+
+    <!-- URL 抓取预览 -->
+    <section class="card" id="sectionSource" style="display:none">
+      <div class="card-title">
+        <span class="step-badge">2</span>
+        抓取素材预览
+      </div>
+      <div class="source-preview" id="sourcePreview"></div>
+      <div class="card-footer">
+        <button class="btn-ghost" id="btnUseManualFromSource">✏️ 我自己改写</button>
+        <button class="btn-primary" id="btnGenerateFromSource">✨ 基于该素材生成</button>
+      </div>
+    </section>
+
+    <!-- 第二步：内容编辑 -->
+    <section class="card" id="sectionEditor" style="display:none">
+      <div class="card-title">
+        <span class="step-badge">3</span>
+        编辑内容
+        <div class="version-tabs" id="versionTabs"></div>
+        <button class="btn-ghost" id="btnRegenerate" title="重新生成">🔄 重新生成</button>
+      </div>
+
+      <div id="editorBody"></div>
+
+      <div class="card-footer">
+        <button class="btn-primary" id="btnRender">
+          <span class="btn-icon-left">🖼</span> 生成图片
+        </button>
+      </div>
+    </section>
+
+    <!-- 第三步：图片结果 -->
+    <section class="card" id="sectionGallery" style="display:none">
+      <div class="card-title">
+        <span class="step-badge">4</span>
+        生成结果
+        <button class="btn-ghost" id="btnDownloadAll">📥 全部下载</button>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- 图片预览弹窗 -->
+<div class="modal" id="imgModal" style="display:none">
+  <div class="modal-overlay" id="modalOverlay"></div>
+  <div class="modal-body">
+    <img id="modalImg" src="" alt="">
+    <button class="modal-close" id="modalClose">✕</button>
+    <a class="modal-download" id="modalDownload" download>📥 下载</a>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
+

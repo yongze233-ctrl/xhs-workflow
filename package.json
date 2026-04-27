@@ -1,0 +1,19 @@
+﻿{
+  "name": "jijingyun-pipeline",
+  "version": "1.0.0",
+  "description": "数据选品工具小红书图文工作流 - 截图模块",
+  "main": "step4_screenshot.js",
+  "scripts": {
+    "start":      "node server.js",
+    "screenshot": "node step4_screenshot.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1",
+    "playwright": "^1.59.1"
+  }
+}
+

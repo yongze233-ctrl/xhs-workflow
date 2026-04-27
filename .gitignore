@@ -1,0 +1,12 @@
+.env
+node_modules/
+runs/
+chrome-tmp-profile/
+
+# local debug helpers
+_debug_*.js
+
+# OS/editor
+.DS_Store
+Thumbs.db
+fonts/*.zip
